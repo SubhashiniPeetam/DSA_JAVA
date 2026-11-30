@@ -1,0 +1,25 @@
+// https://www.geeksforgeeks.org/problems/delete-head-of-linked-list/1
+/* Structure of Linked List Node
+class Node
+{
+    int data;
+    Node next;
+
+    Node(int data)
+    {
+        this.data = data;
+        this.next = next;
+    }
+} */
+
+class Solution {
+    public Node deleteHead(Node head) {
+        if(head==null || head.next==null) return null;
+        Node tar = head;
+        tar.data = head.next.data;
+        tar.next = head.next.next;
+        // code here
+        return head;
+        
+    }
+}
