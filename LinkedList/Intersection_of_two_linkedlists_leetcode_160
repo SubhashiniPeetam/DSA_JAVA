@@ -1,0 +1,42 @@
+// https://leetcode.com/problems/intersection-of-two-linked-lists/description/
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode temp1 = headA;
+        ListNode temp2 = headB;
+        int countA = 0;
+        int countB = 0;
+        while(temp1!=null)
+        {
+            countA++;
+            temp1 = temp1.next;
+        }
+        while(temp2!=null)
+        {
+            countB++;
+            temp2 = temp2.next;
+        }
+        temp1 = headA;
+        temp2 = headB;
+        if(countA>countB)
+        {
+            for(int i=1;i<=countA-countB;i++)
+            {
+                temp1 = temp1.next;
+            }
+            
+        }
+        else
+        {
+            for(int i=1;i<=countB-countA;i++)
+            {
+                temp2 = temp2.next;
+            }
+        }
+        while(temp1!=temp2)
+        {
+            temp1 = temp1.next;
+            temp2 = temp2.next;
+        }
+        return temp1;
+    }
+}
