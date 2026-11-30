@@ -1,0 +1,30 @@
+// https://leetcode.com/problems/swapping-nodes-in-a-linked-list/description/
+class Solution {
+    public ListNode swapNodes(ListNode head, int k) {
+        int count = 0;
+        ListNode temp = head;
+        while(temp!=null)
+        {
+            count++;
+            temp = temp.next;
+        }
+
+        int first = k;
+        int second = (count-k)+1;
+        ListNode firstNode = head;
+        ListNode secondNode = head;
+        for(int i=1;i<first;i++)
+        {
+            firstNode = firstNode.next;
+        }
+
+        for(int i=1;i<second;i++)
+        {
+            secondNode = secondNode.next;
+        }
+        int tempVar = firstNode.val;
+        firstNode.val = secondNode.val;
+        secondNode.val = tempVar;
+        return head;
+    }
+}
