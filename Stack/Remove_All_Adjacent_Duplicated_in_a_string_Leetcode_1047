@@ -1,0 +1,21 @@
+// https://leetcode.com/problems/remove-all-adjacent-duplicates-in-string/description/
+class Solution {
+    public String removeDuplicates(String s) {
+        StringBuilder ans = new StringBuilder();
+        int i = 0;
+        while(i<s.length())
+        {
+            int len = ans.length();
+            if(len > 0 && ans.charAt(len-1)==s.charAt(i))
+            {
+                ans.deleteCharAt(len-1);
+            }
+            else
+            {
+                ans.append(s.charAt(i));
+            }
+            i++;
+        }
+        return ans.toString();
+    }
+}
