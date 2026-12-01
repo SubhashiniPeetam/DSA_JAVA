@@ -1,0 +1,24 @@
+// https://leetcode.com/problems/remove-nodes-from-linked-list/description/
+class Solution {
+    public ListNode removeNodes(ListNode head) {
+        Stack <ListNode> st = new Stack<>();
+        ListNode temp = head;
+        while(temp!=null)
+        {
+            while(st.size()>0 && temp.val > st.peek().val)
+            {
+                st.pop();
+            }
+            st.push(temp);
+            temp = temp.next;
+        }
+        while(st.size()>0)
+        {
+            ListNode top = st.peek();
+            top.next = temp;
+            temp = top;
+            st.pop();
+        }
+        return temp;
+    }
+}
