@@ -1,0 +1,40 @@
+// https://leetcode.com/problems/baseball-game/description/
+class Solution {
+    public int calPoints(String[] arr) {
+        int i = 1;
+        Stack <Integer> st = new Stack<>();
+        st.push(Integer.parseInt(arr[0]));
+        while(i<arr.length)
+        {
+            if(arr[i].equals("C"))
+            {
+                st.pop();
+            }
+            else if(arr[i].equals("D"))
+            {
+                st.push(st.peek()*2);
+            }
+            else if(arr[i].equals("+"))
+            {
+                int prev = st.pop();
+                int secondPrev = st.peek();
+                st.push(prev);
+                st.push(prev+secondPrev);
+                
+            }
+            else
+            {
+                st.push(Integer.parseInt(arr[i]));
+            }
+            i++;
+            
+        }
+        int sum = 0;
+        while(st.size()!=0)
+        {
+            sum += st.peek();
+            st.pop();
+        }
+        return sum;
+    }
+}
