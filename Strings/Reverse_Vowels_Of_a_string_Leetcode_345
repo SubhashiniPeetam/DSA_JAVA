@@ -1,0 +1,43 @@
+// https://leetcode.com/problems/reverse-vowels-of-a-string/description/
+class Solution {
+    public boolean isVowel(char ch)
+    {
+        if(ch=='a' || ch == 'A' ||
+           ch=='e' || ch=='E' ||
+           ch=='i' || ch=='I' ||
+           ch == 'o' || ch=='O' ||
+           ch == 'u' || ch=='U')
+           {
+            return true;
+           }
+           else
+           {
+            return false;
+            }   
+        
+    }
+    public String reverseVowels(String s) {
+        char[] arr = s.toCharArray();
+        int st=0,end=s.length()-1;
+        while(st<end)
+        {
+            if(!isVowel(arr[st]))
+            {
+                st++;
+            }
+            else if(!isVowel(arr[end]))
+            {
+                end--;
+            }
+            else
+            {
+                char temp = arr[st];
+                arr[st] = arr[end];
+                arr[end] = temp;
+                st++;
+                end--;
+            }
+        }
+        return new String(arr);
+    }
+}
