@@ -1,0 +1,11 @@
+// https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1
+class Solution {
+    public int minValue(Node root) {
+        // code here
+        if(root==null)
+        {
+            return Integer.MAX_VALUE;
+        }
+        return Math.min(root.data,(Math.min(minValue(root.left),minValue(root.right))));
+    }
+}
