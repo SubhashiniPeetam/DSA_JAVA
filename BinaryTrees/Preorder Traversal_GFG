@@ -14,7 +14,7 @@ class Solution {
         {
             return;
         }
-        al.add((int)(root.data));
+        al.add(root.data);
         helper(root.left,al);
         helper(root.right,al);
     }
