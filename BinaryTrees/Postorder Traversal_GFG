@@ -1,0 +1,19 @@
+// https://www.geeksforgeeks.org/problems/postorder-traversal/1
+class Solution {
+    public ArrayList<Integer> postOrder(Node root) {
+        // code here
+        ArrayList <Integer> al = new ArrayList<>();
+        helper(root,al);
+        return al;
+    }
+    
+    public void helper(Node root,ArrayList <Integer> al)
+    {
+        if(root==null)
+        {
+            return;
+        }
+        helper(root.left,al);
+        helper(root.right,al);
+        al.add(root.data);
+    }
