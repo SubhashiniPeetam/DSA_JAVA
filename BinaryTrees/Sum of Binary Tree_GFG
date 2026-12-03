@@ -1,0 +1,13 @@
+// https://www.geeksforgeeks.org/problems/sum-of-binary-tree/1
+class Solution {
+    static int sumBT(Node root) {
+        // code here
+        if(root==null)
+        {
+            return 0;
+        }
+        int leftSum = sumBT(root.left);
+        int rightSum = sumBT(root.right);
+        return root.data+leftSum+rightSum;
+    }
+}
