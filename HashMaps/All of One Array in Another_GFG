@@ -1,0 +1,41 @@
+// https://www.geeksforgeeks.org/problems/array-subset-of-another-array2317/1
+class Solution {
+    public boolean isArrayPresent(int a[], int b[]) {
+        // code here
+        if(b.length>a.length) return false;
+        HashMap <Integer,Integer> hm1 = new HashMap<>();
+        HashMap <Integer,Integer> hm2 = new HashMap<>();
+        
+        for(int i=0;i<a.length;i++)
+        {
+            if(hm1.containsKey(a[i]))
+            {
+                hm1.put(a[i],hm1.get(a[i])+1);
+            }
+            else
+            {
+                hm1.put(a[i],1);
+            }
+        }
+        for(int i=0;i<b.length;i++)
+        {
+            if(hm2.containsKey(b[i]))
+            {
+                hm2.put(b[i],hm2.get(b[i])+1);
+            }
+            else
+            {
+                hm2.put(b[i],1);
+            }
+        }
+        for(Integer ele:hm2.keySet())
+        {
+            if(!(hm1.containsKey(ele)) || hm2.get(ele)>hm1.get(ele))
+            {
+                    return false;
+                
+            }
+        }
+        return true;
+    }
+}
