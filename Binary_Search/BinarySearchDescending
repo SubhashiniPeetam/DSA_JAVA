@@ -1,0 +1,27 @@
+public class BinarySearchDescending {
+    static void main(String[] args) {
+        int[] arr = {25,14,12,9,5};
+        int tar = 1;
+        System.out.println(binarySearchDescending(arr,tar));
+    }
+
+    private static int binarySearchDescending(int[] arr, int tar) {
+        int st = 0,end=arr.length-1;
+        while(st<=end)
+        {
+            int mid = st+(end-st)/2;
+            if(arr[mid]==tar)
+            {
+                return mid;
+            }
+            else if(arr[mid]>tar)
+            {
+                st = mid+1;
+            }
+            else {
+                end = mid-1;
+            }
+        }
+        return -1;
+    }
+}
