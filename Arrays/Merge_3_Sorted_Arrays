@@ -1,0 +1,51 @@
+public class MergeThreeSortedArrays {
+    static void main(String[] args) {
+        int[] a = {2,5,6,9};
+        int[] b = {1,3,4,5,10,11};
+        int[] c = {-1,0,4,6,12};
+        int[] d = new int[a.length+b.length+c.length];
+        int m = a.length, n = b.length, o = c.length;
+        int i=0,j=0,k=0,l=0;
+        while(i<m && j<n && k<o)
+        {
+            if(a[i]<=b[j] && a[i]<=c[k])
+            {
+                d[l] = a[i];
+                i++;
+            }
+            else if(b[j]<=c[k] && b[j]<=a[i])
+            {
+                d[l] = b[j];
+                j++;
+            }
+            else
+            {
+                d[l] = c[k];
+                k++;
+            }
+            l++;
+        }
+        while(i<m)
+        {
+            d[l] = a[i];
+            i++;
+            l++;
+        }
+        while(j<n)
+        {
+            d[l] = b[j];
+            j++;
+            l++;
+        }
+        while(k<o)
+        {
+            d[l] = c[k];
+            k++;
+            l++;
+        }
+        for(int ele:d)
+        {
+            System.out.print(ele+" ");
+        }
+    }
+}
