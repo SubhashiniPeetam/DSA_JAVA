@@ -1,0 +1,21 @@
+// https://www.geeksforgeeks.org/problems/min-cost-climbing-stairs/1
+class Solution {
+    static int[] dp;
+    static int minCostClimbingStairs(int[] arr) {
+        // Write your code here
+        dp = new int[arr.length];
+        Arrays.fill(dp,-1);
+        return Math.min(climb(0,arr),climb(1,arr));
+    }
+    static int climb(int idx,int[] arr)
+    {
+        if(idx>=arr.length)
+        {
+            return 0;
+        }
+        if(dp[idx]!=-1) return dp[idx];
+        int ans = arr[idx]+Math.min(climb(idx+1,arr),climb(idx+2,arr));
+        dp[idx] = ans;
+        return ans;
+    }
+};
