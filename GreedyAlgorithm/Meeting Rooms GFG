@@ -1,0 +1,20 @@
+https://www.geeksforgeeks.org/problems/attend-all-meetings/1
+class Solution {
+    static boolean canAttend(int[][] arr) {
+        // code here
+        Arrays.sort(arr,Comparator.comparingInt(a->a[1]));
+        int n = arr.length;
+        boolean canAttend = true;
+        int endTime = arr[0][1];
+        for(int i=1;i<n;i++)
+        {
+            if(!(arr[i][0]>=endTime))
+            {
+                canAttend = false;
+                break;
+            }
+            endTime = arr[i][1];
+        }
+        return canAttend;
+    }
+}
